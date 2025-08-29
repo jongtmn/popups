@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Survey Popup</title>
+<style>
+  body { margin:0; padding:0; }
+  .survey-popup {
+    display:flex; gap:12px; align-items:center;
+    padding:12px 14px; border-radius:12px;
+    box-shadow:0 4px 18px rgba(0,0,0,0.12);
+    background:#fff; font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial;
+    width:100%; max-width:340px; margin:0 auto;
+    opacity:0; transform:translateY(20px);
+    transition:opacity 0.5s ease, transform 0.5s ease;
+  }
+  .survey-avatar { width:52px; height:52px; border-radius:50%; object-fit:cover; flex-shrink:0; border:2px solid rgba(0,0,0,.1);}
+  .survey-content { flex:1; line-height:1.4;}
+  .survey-line1 { font-weight:700; font-size:15px; color:#111;}
+  .survey-line2 { font-size:14px; color:#333; margin-top:4px;}
+  .money { font-weight:800; font-size:15px; color:#16a34a;}
+</style>
+</head>
+<body>
+<div class="survey-popup">
+  <img class="survey-avatar" src="https://i.pravatar.cc/100?u=default">
+  <div class="survey-content">
+    <div class="survey-line1">Someone from your area</div>
+    <div class="survey-line2">just completed a survey and made <span class="money">$0.00</span></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const popup = document.querySelector('.survey-popup');
+  const avatar = popup.querySelector('.survey-avatar');
+  const line1 = popup.querySelector('.survey-line1');
+  const line2 = popup.querySelector('.survey-line2');
+
+  const names = ["Alex","Taylor","Jordan","Sam","Casey","Jamie","Morgan","Riley","Avery","Cameron","Drew","Kai","Shawn","Noah","Eli","Maya","Zoe","Liam","Olivia","Ethan"];
+  const avatars = Array.from({length:10},(_,i)=>`https://i.pravatar.cc/100?u=avatar${i+1}`);
+  let lastName = null, avatarIndex = 0;
+
+  function randomName(){
+    let name; do { name = names[Math.floor(Math.random()*names.length)]; } while(name===lastName); lastName=name; return name;
+  }
+  function randomDollar(min=2,max=25){ return (Math.random()*(max-min)+min).toFixed(2); }
+  function updatePopup(){
+    popup.style.opacity = 0; popup.style.transform = "translateY(20px)";
+    setTimeout(()=>{
+      avatar.src = avatars[avatarIndex]; avatarIndex=(avatarIndex+1)%avatars.length;
+      const name = randomName(); const amount = randomDollar();
+      line1.textContent = name+" from your area";
+      line2.innerHTML=`just completed a survey and made <span class="money">$${amount}</span>`;
+      popup.style.opacity = 1; popup.style.transform = "translateY(0)";
+    },250);
+  }
+
+  updatePopup();
+  setInterval(updatePopup,4000);
+})();
+</script>
+</body>
+</html>
+
